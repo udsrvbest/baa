@@ -1,0 +1,56 @@
+version: 2
+project_name: baa
+
+before:
+  hooks:
+    - go mod tidy
+    - rm -rf completions && mkdir completions
+    - rm -rf manpages && mkdir manpages
+    - sh -c 'go run ./cmd/baa completion bash > completions/baa.bash'
+    - sh -c 'go run ./cmd/baa completion zsh > completions/baa.zsh'
+    - sh -c 'go run ./cmd/baa completion fish > completions/baa.fish'
+    - sh -c 'go run ./cmd/baa man | gzip -c > manpages/baa.1.gz'
+
+builds:
+  - id: baa
+    main: ./cmd/baa
+    env:
+      - CGO_ENABLED=0
+    ldflags:
+      - -s -w
+      - -X main.Version={{.Version}}
+      - -X main.CommitSHA={{.Commit}}
+      - -X main.CommitDate={{.CommitDate}}
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - name_template: '{{ .ProjectName }}_{{ .Version }}_{{- title .Os }}_{{ .Arch }}'
+    files:
+      - README*
+      - LICENSE*
+      - completions/*
+      - manpages/*
+
+checksums:
+  - name_template: checksums.txt
+
+snapshot:
+  version_template: '{{ .Version }}-snapshot'
+
+changelog:
+  use: github
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - Merge pull request
+
+release:
+  draft: true
