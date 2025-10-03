@@ -1,5 +1,5 @@
-github.com/boundaryml/baml v0.207.1 h1:dxZWjRiK5jcNJDW8VfCDkSBGgf6kJwKlJmj9tSzOJ90=
-github.com/boundaryml/baml v0.207.1/go.mod h1:dzmyDMNDXIVxJX75q9KTjuTUADsYSGUEbGyi76Cwkew=
+github.com/boundaryml/baml v0.210.0 h1:soPr8BrqpLScqbL4S61nW3Z8SP2DqPPq0ZeUAk4AHkE=
+github.com/boundaryml/baml v0.210.0/go.mod h1:dzmyDMNDXIVxJX75q9KTjuTUADsYSGUEbGyi76Cwkew=
 github.com/cpuguy83/go-md2man/v2 v2.0.6 h1:XJtiaUW6dEEqVuZiMTn1ldk455QWwEIsMIJlo5vtkx0=
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
 github.com/davecgh/go-spew v1.1.0 h1:ZDRjVQ15GmhC3fiQ8ni8+OwkZQO4DARzQgrnXU1Liz8=
